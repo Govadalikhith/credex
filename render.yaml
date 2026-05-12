@@ -1,9 +1,5 @@
 /**
  * Render Blueprint Specification
- * ─────────────────────────────────────────────────────────────────────────────
- * This file allows for "one-click" deployment on Render.
- * It configures the Static Site service, build commands, and SPA redirects.
- * ─────────────────────────────────────────────────────────────────────────────
  */
 
 services:
@@ -12,7 +8,6 @@ services:
     env: static
     buildCommand: npm install && npm run build
     staticPublishPath: ./dist
-    # Essential for Single Page Applications (React Router)
     routes:
       - type: rewrite
         source: /*
@@ -22,9 +17,3 @@ services:
         placeholder: "Your Supabase Project URL"
       - key: VITE_SUPABASE_ANON_KEY
         placeholder: "Your Supabase Anon Key"
-      - key: VITE_AI_SUMMARY_URL
-        placeholder: "Optional: Your AI Summary Proxy URL"
-      - key: VITE_SEND_EMAIL_URL
-        placeholder: "Optional: Your Email Proxy URL"
-      - key: VITE_SECURITY_LOG_URL
-        placeholder: "Optional: Your Security Log URL"
