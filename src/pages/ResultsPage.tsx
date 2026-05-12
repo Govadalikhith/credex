@@ -195,7 +195,7 @@ function AiSummaryBlock({ result }: { result: AuditResult }) {
 
     const fetch = async () => {
       setLoading(true)
-      const text = await generateAiSummary({ result })
+      const text = await generateAiSummary(result)
       setSummary(text)
       // Persist to db
       await updateAuditSummary(result.id, text)
@@ -206,7 +206,7 @@ function AiSummaryBlock({ result }: { result: AuditResult }) {
 
   const retry = async () => {
     setRetrying(true)
-    const text = await generateAiSummary({ result, retries: 1 })
+    const text = await generateAiSummary(result)
     setSummary(text)
     setRetrying(false)
   }

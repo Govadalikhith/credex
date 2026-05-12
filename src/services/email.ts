@@ -6,10 +6,10 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-import type { LeadData } from '@/types'
+import type { LeadFormData } from '@/types'
 
 interface SendEmailOptions {
-  lead: LeadData
+  lead: LeadFormData
   monthlySavings: number
   annualSavings: number
   auditId: string
